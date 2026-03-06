@@ -1,0 +1,13 @@
+langchain_openai
+langchain_core
+langchain-mcp-adapters
+mcp
+langgraph
+pandas
+langchain
+python-dotenv
+scikit-learn
+numpy
+httpx
+reportlab
+aiohttp

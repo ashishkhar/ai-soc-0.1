@@ -1,0 +1,1173 @@
+{
+  "f7026649e541": {
+    "type": "entity_behavior",
+    "timestamp": "2026-03-06T12:54:50.516831",
+    "log_file": null,
+    "results": {
+      "summary": {
+        "log_file": "default",
+        "entity_column": "srcip",
+        "analyzed_entities": 1,
+        "specified_entity": "192.168.28.69"
+      },
+      "entity_profiles": [
+        {
+          "entity": "192.168.28.69",
+          "entity_column": "srcip",
+          "total_events": 2114,
+          "field_distributions": {
+            "app_category": {
+              "networking": 1936,
+              "general-internet": 126,
+              "unknown": 34,
+              "saas": 10,
+              "business-systems": 8
+            },
+            "app_technology": {
+              "network-protocol": 1460,
+              "browser-based": 612,
+              "unknown": 34,
+              "client-server": 8
+            },
+            "applicaton": {
+              "dns-base": 1450,
+              "ssl": 270,
+              "quic-base": 206,
+              "google-base": 90,
+              "unknown-udp": 22,
+              "web-browsing": 18,
+              "google-play": 18,
+              "incomplete": 12,
+              "google-docs-base": 10,
+              "ntp-base": 10
+            },
+            "category": {
+              "any": 1856,
+              "computer-and-internet-info": 120,
+              "search-engines": 56,
+              "content-delivery-networks": 24,
+              "shopping": 18,
+              "internet-communications-and-telephony": 14,
+              "medium-risk": 8,
+              "web-advertisements": 6,
+              "online-storage-and-backup": 6,
+              "reference-and-research": 6
+            },
+            "destport": {
+              "53": 1450,
+              "443": 606,
+              "80": 26,
+              "514": 22,
+              "123": 10
+            },
+            "flag": {
+              "0x404000": 1014,
+              "0x404019": 746,
+              "0x40447a": 150,
+              "0x404053": 76,
+              "0x404400": 60,
+              "0x40441c": 32,
+              "0x40401c": 14,
+              "0x40401a": 12,
+              "0x40407a": 10
+            },
+            "nat_dest_port": {
+              "53": 1450,
+              "443": 606,
+              "80": 26,
+              "514": 22,
+              "123": 10
+            },
+            "protocol": {
+              "udp": 1688,
+              "tcp": 426
+            },
+            "risk_level": {
+              "3": 1478,
+              "4": 378,
+              "1": 248,
+              "2": 10
+            },
+            "rule_name": {
+              "Allow-any": 1814,
+              "Allow-Web-Browsing": 300
+            },
+            "src_country": {
+              "United States": 2000,
+              "India": 46,
+              "United Kingdom": 38,
+              "192.168.0.0-192.168.255.255": 22,
+              "Singapore": 8
+            },
+            "tunnel_id": {
+              "2b2eb996-c404-4e27-ae65-21425ba60f58": 1814,
+              "2c7c5fdc-2a50-4409-9d41-8e30b8747b8f": 300
+            }
+          },
+          "numeric_summary": {
+            "_header_rule_id": {
+              "total": 124726.0,
+              "average": 59.0,
+              "max": 59.0
+            },
+            "_rule_id": {
+              "total": 128954.0,
+              "average": 61.0,
+              "max": 61.0
+            },
+            "bytes_received": {
+              "total": 57722134.0,
+              "average": 27304.699148533586,
+              "max": 12701785.0
+            },
+            "bytes_sent": {
+              "total": 118763670.0,
+              "average": 56179.59791863766,
+              "max": 54619888.0
+            },
+            "destport": {
+              "total": 359926.0,
+              "average": 170.25827814569536,
+              "max": 514.0
+            },
+            "elasped_time": {
+              "total": 73734.0,
+              "average": 34.87890255439925,
+              "max": 4255.0
+            },
+            "nat_dest_port": {
+              "total": 359926.0,
+              "average": 170.25827814569536,
+              "max": 514.0
+            },
+            "nat_src_port": {
+              "total": 71007230.0,
+              "average": 33589.03973509934,
+              "max": 65327.0
+            },
+            "pkts_received": {
+              "total": 65944.0,
+              "average": 31.193945127719964,
+              "max": 8810.0
+            },
+            "pkts_sent": {
+              "total": 463962.0,
+              "average": 219.47114474929043,
+              "max": 208181.0
+            },
+            "priority": {
+              "total": 283276.0,
+              "average": 134.0,
+              "max": 134.0
+            },
+            "repeat_count": {
+              "total": 2114.0,
+              "average": 1.0,
+              "max": 1.0
+            },
+            "risk_level": {
+              "total": 6214.0,
+              "average": 2.9394512771996215,
+              "max": 4.0
+            },
+            "seq": {
+              "total": 2114.0,
+              "average": 1.0,
+              "max": 1.0
+            },
+            "seq_num": {
+              "total": 3.7672677037598387e+18,
+              "average": 7.50613395037558e+18,
+              "max": 7.506133950375673e+18
+            },
+            "serial_number": {
+              "total": 44819107581094.0,
+              "average": 21201091571.0,
+              "max": 21201091571.0
+            },
+            "session_id": {
+              "total": 315831076.0,
+              "average": 149399.75212866603,
+              "max": 199900.0
+            },
+            "srcport": {
+              "total": 98046764.0,
+              "average": 46379.73699148533,
+              "max": 60968.0
+            },
+            "total_bytes": {
+              "total": 176485804.0,
+              "average": 83484.29706717124,
+              "max": 54619888.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "dd17f4c04faf": {
+    "type": "entity_behavior",
+    "timestamp": "2026-03-06T12:55:30.366063",
+    "log_file": null,
+    "results": {
+      "summary": {
+        "log_file": "default",
+        "entity_column": "srcip",
+        "analyzed_entities": 1,
+        "specified_entity": "192.168.28.69"
+      },
+      "entity_profiles": [
+        {
+          "entity": "192.168.28.69",
+          "entity_column": "srcip",
+          "total_events": 2114,
+          "field_distributions": {
+            "app_category": {
+              "networking": 1936,
+              "general-internet": 126,
+              "unknown": 34,
+              "saas": 10,
+              "business-systems": 8
+            },
+            "app_technology": {
+              "network-protocol": 1460,
+              "browser-based": 612,
+              "unknown": 34,
+              "client-server": 8
+            },
+            "applicaton": {
+              "dns-base": 1450,
+              "ssl": 270,
+              "quic-base": 206,
+              "google-base": 90,
+              "unknown-udp": 22,
+              "web-browsing": 18,
+              "google-play": 18,
+              "incomplete": 12,
+              "google-docs-base": 10,
+              "ntp-base": 10
+            },
+            "category": {
+              "any": 1856,
+              "computer-and-internet-info": 120,
+              "search-engines": 56,
+              "content-delivery-networks": 24,
+              "shopping": 18,
+              "internet-communications-and-telephony": 14,
+              "medium-risk": 8,
+              "web-advertisements": 6,
+              "online-storage-and-backup": 6,
+              "reference-and-research": 6
+            },
+            "destport": {
+              "53": 1450,
+              "443": 606,
+              "80": 26,
+              "514": 22,
+              "123": 10
+            },
+            "flag": {
+              "0x404000": 1014,
+              "0x404019": 746,
+              "0x40447a": 150,
+              "0x404053": 76,
+              "0x404400": 60,
+              "0x40441c": 32,
+              "0x40401c": 14,
+              "0x40401a": 12,
+              "0x40407a": 10
+            },
+            "nat_dest_port": {
+              "53": 1450,
+              "443": 606,
+              "80": 26,
+              "514": 22,
+              "123": 10
+            },
+            "protocol": {
+              "udp": 1688,
+              "tcp": 426
+            },
+            "risk_level": {
+              "3": 1478,
+              "4": 378,
+              "1": 248,
+              "2": 10
+            },
+            "rule_name": {
+              "Allow-any": 1814,
+              "Allow-Web-Browsing": 300
+            },
+            "src_country": {
+              "United States": 2000,
+              "India": 46,
+              "United Kingdom": 38,
+              "192.168.0.0-192.168.255.255": 22,
+              "Singapore": 8
+            },
+            "tunnel_id": {
+              "2b2eb996-c404-4e27-ae65-21425ba60f58": 1814,
+              "2c7c5fdc-2a50-4409-9d41-8e30b8747b8f": 300
+            }
+          },
+          "numeric_summary": {
+            "_header_rule_id": {
+              "total": 124726.0,
+              "average": 59.0,
+              "max": 59.0
+            },
+            "_rule_id": {
+              "total": 128954.0,
+              "average": 61.0,
+              "max": 61.0
+            },
+            "bytes_received": {
+              "total": 57722134.0,
+              "average": 27304.699148533586,
+              "max": 12701785.0
+            },
+            "bytes_sent": {
+              "total": 118763670.0,
+              "average": 56179.59791863766,
+              "max": 54619888.0
+            },
+            "destport": {
+              "total": 359926.0,
+              "average": 170.25827814569536,
+              "max": 514.0
+            },
+            "elasped_time": {
+              "total": 73734.0,
+              "average": 34.87890255439925,
+              "max": 4255.0
+            },
+            "nat_dest_port": {
+              "total": 359926.0,
+              "average": 170.25827814569536,
+              "max": 514.0
+            },
+            "nat_src_port": {
+              "total": 71007230.0,
+              "average": 33589.03973509934,
+              "max": 65327.0
+            },
+            "pkts_received": {
+              "total": 65944.0,
+              "average": 31.193945127719964,
+              "max": 8810.0
+            },
+            "pkts_sent": {
+              "total": 463962.0,
+              "average": 219.47114474929043,
+              "max": 208181.0
+            },
+            "priority": {
+              "total": 283276.0,
+              "average": 134.0,
+              "max": 134.0
+            },
+            "repeat_count": {
+              "total": 2114.0,
+              "average": 1.0,
+              "max": 1.0
+            },
+            "risk_level": {
+              "total": 6214.0,
+              "average": 2.9394512771996215,
+              "max": 4.0
+            },
+            "seq": {
+              "total": 2114.0,
+              "average": 1.0,
+              "max": 1.0
+            },
+            "seq_num": {
+              "total": 3.7672677037598387e+18,
+              "average": 7.50613395037558e+18,
+              "max": 7.506133950375673e+18
+            },
+            "serial_number": {
+              "total": 44819107581094.0,
+              "average": 21201091571.0,
+              "max": 21201091571.0
+            },
+            "session_id": {
+              "total": 315831076.0,
+              "average": 149399.75212866603,
+              "max": 199900.0
+            },
+            "srcport": {
+              "total": 98046764.0,
+              "average": 46379.73699148533,
+              "max": 60968.0
+            },
+            "total_bytes": {
+              "total": 176485804.0,
+              "average": 83484.29706717124,
+              "max": 54619888.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "66a36f7644e4": {
+    "type": "anomaly_detection",
+    "timestamp": "2026-03-06T12:55:30.707114",
+    "log_file": null,
+    "results": {
+      "summary": {
+        "log_file": "default",
+        "threshold_percentile": 95.0,
+        "total_anomaly_types": 47,
+        "total_entities_flagged": 3979
+      },
+      "anomalies": [
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "Timestamp",
+          "threshold": 137,
+          "entities_detected": 60,
+          "top_entities": {
+            "06-06-2025 11:59:32": 428,
+            "06-06-2025 12:01:51": 392,
+            "06-06-2025 11:56:09": 372,
+            "06-06-2025 11:55:39": 298,
+            "06-06-2025 12:01:42": 272,
+            "06-06-2025 11:51:16": 266,
+            "06-06-2025 12:01:45": 252,
+            "06-06-2025 12:01:15": 240,
+            "06-06-2025 11:52:41": 220,
+            "06-06-2025 12:09:51": 208
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "app_category",
+          "threshold": 47281,
+          "entities_detected": 1,
+          "top_entities": {
+            "networking": 61661
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "applicaton",
+          "threshold": 3298,
+          "entities_detected": 5,
+          "top_entities": {
+            "dns-base": 38076,
+            "ssl": 12202,
+            "quic-base": 8945,
+            "not-applicable": 4990,
+            "incomplete": 4135
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "bytes_received",
+          "threshold": 18,
+          "entities_detected": 250,
+          "top_entities": {
+            "0": 31605,
+            "74": 10897,
+            "66": 2614,
+            "256": 1336,
+            "950": 1286,
+            "1722": 1126,
+            "148": 792,
+            "176": 598,
+            "164": 574,
+            "82": 508
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "bytes_sent",
+          "threshold": 14,
+          "entities_detected": 256,
+          "top_entities": {
+            "74": 3952,
+            "86": 3504,
+            "1292": 3250,
+            "91": 2596,
+            "134": 2405,
+            "85": 1778,
+            "727": 1722,
+            "79": 1691,
+            "90": 1670,
+            "87": 1562
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "category",
+          "threshold": 3429,
+          "entities_detected": 2,
+          "top_entities": {
+            "any": 73274,
+            "computer-and-internet-info": 5244
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "destip",
+          "threshold": 72,
+          "entities_detected": 97,
+          "top_entities": {
+            "8.8.8.8": 17873,
+            "1.1.1.1": 16030,
+            "1.0.0.1": 7991,
+            "103.162.247.144": 4450,
+            "208.67.220.220": 1386,
+            "76.223.92.165": 1338,
+            "10.31.4.2": 1104,
+            "13.248.212.111": 996,
+            "142.250.77.68": 813,
+            "173.243.0.86": 714
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "destport",
+          "threshold": 167,
+          "entities_detected": 11,
+          "top_entities": {
+            "53": 42618,
+            "443": 32330,
+            "8765": 4434,
+            "80": 1040,
+            "5004": 544,
+            "9000": 404,
+            "853": 390,
+            "123": 376,
+            "5228": 214,
+            "51820": 200
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "elasped_time",
+          "threshold": 68,
+          "entities_detected": 26,
+          "top_entities": {
+            "0": 67104,
+            "1": 6440,
+            "7": 883,
+            "2": 835,
+            "3": 704,
+            "4": 648,
+            "5": 640,
+            "8": 382,
+            "6": 310,
+            "20": 258
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "flag",
+          "threshold": 11940,
+          "entities_detected": 2,
+          "top_entities": {
+            "0x404000": 34537,
+            "0x404019": 20436
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "nat_dest",
+          "threshold": 72,
+          "entities_detected": 96,
+          "top_entities": {
+            "8.8.8.8": 15183,
+            "1.1.1.1": 14178,
+            "1.0.0.1": 7991,
+            "0.0.0.0": 4990,
+            "103.162.247.144": 4450,
+            "208.67.220.220": 1386,
+            "76.223.92.165": 1338,
+            "10.31.4.2": 1104,
+            "13.248.212.111": 996,
+            "142.250.77.68": 813
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "nat_dest_port",
+          "threshold": 4689,
+          "entities_detected": 3,
+          "top_entities": {
+            "53": 38076,
+            "443": 31882,
+            "0": 5712
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "nat_src_port",
+          "threshold": 8,
+          "entities_detected": 418,
+          "top_entities": {
+            "0": 5270,
+            "2048": 288,
+            "2816": 154,
+            "55584": 26,
+            "36626": 24,
+            "12946": 22,
+            "1103": 22,
+            "28209": 20,
+            "8749": 20,
+            "31920": 20
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "pkts_received",
+          "threshold": 128,
+          "entities_detected": 27,
+          "top_entities": {
+            "1": 32853,
+            "0": 31605,
+            "4": 1832,
+            "10": 1790,
+            "2": 1758,
+            "6": 1674,
+            "11": 1054,
+            "12": 990,
+            "13": 836,
+            "15": 742
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "pkts_sent",
+          "threshold": 191,
+          "entities_detected": 22,
+          "top_entities": {
+            "1": 50141,
+            "3": 11594,
+            "2": 3843,
+            "11": 2104,
+            "8": 1906,
+            "6": 1757,
+            "12": 1144,
+            "4": 934,
+            "13": 860,
+            "10": 816
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "rule_name",
+          "threshold": 49183,
+          "entities_detected": 1,
+          "top_entities": {
+            "Allow-any": 63321
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "session_id",
+          "threshold": 4,
+          "entities_detected": 941,
+          "top_entities": {
+            "0": 4990,
+            "117531": 26,
+            "10375": 18,
+            "148677": 18,
+            "169806": 18,
+            "104689": 18,
+            "157216": 18,
+            "163451": 18,
+            "133116": 16,
+            "162752": 16
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "src_country",
+          "threshold": 9634,
+          "entities_detected": 2,
+          "top_entities": {
+            "United States": 61175,
+            "India": 11218
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "srcip",
+          "threshold": 2678,
+          "entities_detected": 7,
+          "top_entities": {
+            "192.168.29.248": 7817,
+            "192.168.28.16": 7482,
+            "192.168.28.50": 4926,
+            "192.168.28.15": 3897,
+            "192.168.29.166": 3404,
+            "192.168.28.49": 3184,
+            "192.168.29.177": 2690
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "srcport",
+          "threshold": 10,
+          "entities_detected": 855,
+          "top_entities": {
+            "3": 652,
+            "36629": 108,
+            "57783": 98,
+            "59502": 70,
+            "54472": 52,
+            "123": 50,
+            "46283": 46,
+            "52169": 44,
+            "56666": 42,
+            "47726": 34
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "start_time",
+          "threshold": 150,
+          "entities_detected": 76,
+          "top_entities": {
+            "2025/06/06 11:56:08": 482,
+            "2025/06/06 11:59:08": 482,
+            "2025/06/06 12:04:44": 432,
+            "2025/06/06 12:05:11": 390,
+            "2025/06/06 11:03:01": 384,
+            "2025/06/06 11:59:09": 355,
+            "2025/06/06 11:59:07": 321,
+            "2025/06/06 11:54:15": 316,
+            "2025/06/06 11:05:20": 302,
+            "2025/06/06 11:54:56": 296
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "time_created",
+          "threshold": 140,
+          "entities_detected": 59,
+          "top_entities": {
+            "2025/06/06 12:03:00": 430,
+            "2025/06/06 12:05:19": 388,
+            "2025/06/06 11:59:37": 368,
+            "2025/06/06 11:54:44": 284,
+            "2025/06/06 12:05:10": 264,
+            "2025/06/06 11:59:07": 260,
+            "2025/06/06 12:05:13": 248,
+            "2025/06/06 11:59:08": 234,
+            "2025/06/06 12:04:42": 224,
+            "2025/06/06 11:54:42": 206
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "time_generated",
+          "threshold": 139,
+          "entities_detected": 60,
+          "top_entities": {
+            "2025/06/06 12:03:00": 428,
+            "2025/06/06 12:05:19": 392,
+            "2025/06/06 11:59:37": 374,
+            "2025/06/06 12:05:10": 274,
+            "2025/06/06 11:59:07": 262,
+            "2025/06/06 11:54:44": 254,
+            "2025/06/06 12:05:13": 252,
+            "2025/06/06 12:04:33": 228,
+            "2025/06/06 11:59:08": 226,
+            "2025/06/06 12:04:42": 222
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "timestamp",
+          "threshold": 140,
+          "entities_detected": 60,
+          "top_entities": {
+            "Jun 6 12:03:01": 438,
+            "Jun 6 12:05:20": 408,
+            "Jun 6 11:59:38": 372,
+            "Jun 6 12:05:11": 286,
+            "Jun 6 11:59:08": 276,
+            "Jun 6 12:05:14": 264,
+            "Jun 6 11:54:44": 250,
+            "Jun 6 12:04:44": 246,
+            "Jun 6 11:54:45": 224,
+            "Jun 6 12:00:20": 214
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "timezone",
+          "threshold": 24,
+          "entities_detected": 315,
+          "top_entities": {
+            "2025-06-06T12:03:01.447+05:30": 42,
+            "2025-06-06T11:59:38.390+05:30": 42,
+            "2025-06-06T12:05:14.390+05:30": 42,
+            "2025-06-06T12:03:01.391+05:30": 42,
+            "2025-06-06T12:03:01.401+05:30": 42,
+            "2025-06-06T12:04:34.399+05:30": 42,
+            "2025-06-06T12:03:01.448+05:30": 42,
+            "2025-06-06T12:03:01.400+05:30": 42,
+            "2025-06-06T11:54:44.400+05:30": 42,
+            "2025-06-06T12:05:20.389+05:30": 42
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "total_bytes",
+          "threshold": 28,
+          "entities_detected": 314,
+          "top_entities": {
+            "74": 3634,
+            "1292": 3244,
+            "208": 2457,
+            "86": 1800,
+            "801": 1722,
+            "768": 1336,
+            "91": 1326,
+            "1734": 1286,
+            "1680": 1272,
+            "79": 1233
+          }
+        },
+        {
+          "anomaly_type": "High Volume Entity",
+          "field": "tunnel_id",
+          "threshold": 49183,
+          "entities_detected": 1,
+          "top_entities": {
+            "2b2eb996-c404-4e27-ae65-21425ba60f58": 63321
+          }
+        },
+        {
+          "anomaly_type": "High Failure Rate",
+          "field": "srcip",
+          "minimum_failures": 10,
+          "entities_detected": 12,
+          "top_entities": {
+            "192.168.29.177": 2690,
+            "192.168.29.229": 1224,
+            "192.168.29.254": 628,
+            "192.168.28.117": 122,
+            "192.168.28.168": 70,
+            "192.168.28.192": 58,
+            "192.168.28.176": 50,
+            "192.168.28.16": 42,
+            "192.168.28.137": 30,
+            "192.168.28.93": 30,
+            "192.168.29.44": 28,
+            "192.168.29.53": 12
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "_header_rule_id",
+          "entity_field": "srcip",
+          "threshold": 158013.79999999993,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.29.248": 461203,
+            "192.168.28.16": 441438,
+            "192.168.28.50": 290634,
+            "192.168.28.15": 229923,
+            "192.168.29.166": 200836,
+            "192.168.28.49": 187856,
+            "192.168.29.177": 158710
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "_rule_id",
+          "entity_field": "srcip",
+          "threshold": 163370.19999999992,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.29.248": 476837,
+            "192.168.28.16": 456402,
+            "192.168.28.50": 300486,
+            "192.168.28.15": 237717,
+            "192.168.29.166": 207644,
+            "192.168.28.49": 194224,
+            "192.168.29.177": 164090
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "bytes_received",
+          "entity_field": "srcip",
+          "threshold": 132601963.19999969,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.28.117": 383907188,
+            "192.168.28.89": 226909502,
+            "192.168.28.31": 209983724,
+            "192.168.28.175": 205388326,
+            "192.168.28.28": 197463462,
+            "192.168.28.15": 149386492,
+            "192.168.28.35": 136163616
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "bytes_sent",
+          "entity_field": "srcip",
+          "threshold": 9231879.999999978,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.28.69": 118763670,
+            "192.168.28.192": 81194904,
+            "192.168.28.55": 72669922,
+            "192.168.28.172": 26279264,
+            "192.168.28.58": 13060520,
+            "192.168.28.50": 11308630,
+            "192.168.28.63": 9485966
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "destport",
+          "entity_field": "srcip",
+          "threshold": 3573711.0999999917,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.28.50": 38948108,
+            "192.168.28.192": 35611292,
+            "192.168.28.55": 6144698,
+            "192.168.29.161": 5389280,
+            "192.168.28.15": 4671173,
+            "192.168.29.192": 4234580,
+            "192.168.28.12": 3668388
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "elasped_time",
+          "entity_field": "srcip",
+          "threshold": 43010.6,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.28.69": 73734,
+            "192.168.28.192": 66684,
+            "192.168.28.16": 51400,
+            "192.168.28.31": 49730,
+            "192.168.29.166": 48898,
+            "192.168.28.113": 45834,
+            "192.168.28.15": 43034
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "nat_dest_port",
+          "entity_field": "srcip",
+          "threshold": 2596141.4999999893,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.28.50": 38948108,
+            "192.168.28.55": 6144698,
+            "192.168.29.161": 5389280,
+            "192.168.28.15": 4671173,
+            "192.168.29.192": 4234580,
+            "192.168.28.12": 3668388,
+            "192.168.28.77": 2721619
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "nat_src_port",
+          "entity_field": "srcip",
+          "threshold": 82396230.99999999,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.29.248": 255042161,
+            "192.168.28.16": 252535624,
+            "192.168.28.50": 163240130,
+            "192.168.28.15": 129081758,
+            "192.168.29.166": 113982574,
+            "192.168.28.49": 105794206,
+            "192.168.28.53": 82649248
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "pkts_received",
+          "entity_field": "srcip",
+          "threshold": 116460.69999999992,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.28.55": 322670,
+            "192.168.28.117": 272298,
+            "192.168.28.175": 167240,
+            "192.168.28.89": 163522,
+            "192.168.28.28": 159602,
+            "192.168.28.31": 148664,
+            "192.168.28.15": 117305
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "pkts_sent",
+          "entity_field": "srcip",
+          "threshold": 44867.59999999996,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.28.69": 463962,
+            "192.168.28.55": 93764,
+            "192.168.28.192": 83848,
+            "192.168.28.117": 64022,
+            "192.168.28.50": 53854,
+            "192.168.28.31": 47506,
+            "192.168.28.172": 45352
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "priority",
+          "entity_field": "srcip",
+          "threshold": 358878.7999999999,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.29.248": 1047478,
+            "192.168.28.16": 1002588,
+            "192.168.28.50": 660084,
+            "192.168.28.15": 522198,
+            "192.168.29.166": 456136,
+            "192.168.28.49": 426656,
+            "192.168.29.177": 360460
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "repeat_count",
+          "entity_field": "srcip",
+          "threshold": 2678.199999999999,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.29.248": 7817,
+            "192.168.28.16": 7482,
+            "192.168.28.50": 4926,
+            "192.168.28.15": 3897,
+            "192.168.29.166": 3404,
+            "192.168.28.49": 3184,
+            "192.168.29.177": 2690
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "risk_level",
+          "entity_field": "srcip",
+          "threshold": 6545.199999999997,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.29.248": 23451,
+            "192.168.28.16": 22592,
+            "192.168.29.166": 10792,
+            "192.168.28.49": 9284,
+            "192.168.28.53": 7538,
+            "192.168.28.15": 7189,
+            "192.168.28.55": 6582
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "seq",
+          "entity_field": "srcip",
+          "threshold": 2678.199999999999,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.29.248": 7817,
+            "192.168.28.16": 7482,
+            "192.168.28.50": 4926,
+            "192.168.28.15": 3897,
+            "192.168.29.166": 3404,
+            "192.168.28.49": 3184,
+            "192.168.29.177": 2690
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "seq_num",
+          "entity_field": "srcip",
+          "threshold": 8.143315554834235e+18,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.28.16": 9005256338068066414,
+            "192.168.28.29": 8938109437259046559,
+            "192.168.28.136": 8703496767339463892,
+            "192.168.28.157": 8594973919826656148,
+            "192.168.29.200": 8143315554834885968,
+            "192.168.29.22": 8143315554834565342,
+            "192.168.29.5": 8143315554834240680
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "serial_number",
+          "entity_field": "srcip",
+          "threshold": 56780763445452.18,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.29.248": 165728932810507,
+            "192.168.28.16": 158626567134222,
+            "192.168.28.50": 104436577078746,
+            "192.168.28.15": 82620653852187,
+            "192.168.29.166": 72168515707684,
+            "192.168.28.49": 67504275562064,
+            "192.168.29.177": 57030936325990
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "session_id",
+          "entity_field": "srcip",
+          "threshold": 383927322.59999967,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.29.248": 1181698579,
+            "192.168.28.16": 1130683232,
+            "192.168.28.50": 734522558,
+            "192.168.28.15": 582787971,
+            "192.168.29.166": 511665720,
+            "192.168.28.49": 487826863,
+            "192.168.28.53": 388080968
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "srcport",
+          "entity_field": "srcip",
+          "threshold": 138558042.3999999,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.28.16": 425274802,
+            "192.168.29.248": 369611282,
+            "192.168.28.50": 231607960,
+            "192.168.28.15": 183202422,
+            "192.168.29.166": 158860410,
+            "192.168.28.49": 148949012,
+            "192.168.28.55": 139946464
+          }
+        },
+        {
+          "anomaly_type": "Numeric Outlier",
+          "metric_field": "total_bytes",
+          "entity_field": "srcip",
+          "threshold": 161258525.59999996,
+          "outliers_detected": 7,
+          "top_outliers": {
+            "192.168.28.117": 389104154,
+            "192.168.28.89": 231516146,
+            "192.168.28.31": 216902288,
+            "192.168.28.175": 209385880,
+            "192.168.28.28": 201964024,
+            "192.168.28.69": 176485804,
+            "192.168.28.55": 161805962
+          }
+        }
+      ]
+    }
+  }
+}

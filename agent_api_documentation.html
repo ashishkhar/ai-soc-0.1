@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIEM Agent API Developer Playground</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            min-height: 90vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            border-right: 2px solid #e0e0e0;
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .api-section {
+            margin-bottom: 25px;
+        }
+
+        .api-section h3 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .api-method {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .api-method.get {
+            background: #61affe;
+            color: white;
+        }
+
+        .api-method.post {
+            background: #49cc90;
+            color: white;
+        }
+
+        .api-endpoint {
+            font-family: 'Consolas', monospace;
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            word-break: break-all;
+        }
+
+        .api-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .example-section {
+            margin-top: 15px;
+        }
+
+        .example-section h4 {
+            color: #333;
+            font-size: 1em;
+            margin-bottom: 8px;
+        }
+
+        .example-query {
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 10px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 5px;
+        }
+
+        .example-query:hover {
+            background: #e8e8e8;
+            transform: translateY(-1px);
+        }
+
+        .example-desc {
+            color: #777;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .api-headers {
+            background: #f0f8ff;
+            border: 1px solid #d1e7dd;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 15px 0;
+        }
+
+        .api-headers h4 {
+            color: #0c5460;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .header-item {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+        }
+
+        .header-name {
+            color: #495057;
+            font-weight: bold;
+        }
+
+        .header-value {
+            color: #6f42c1;
+        }
+
+        .header-desc {
+            color: #6c757d;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .api-request-body {
+            background: #fff8f0;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 15px 0;
+        }
+
+        .api-request-body h4 {
+            color: #856404;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .request-body-example {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 12px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .request-body-desc {
+            color: #6c757d;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .content {
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .query-section {
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .output-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        .output-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        #toolCallsLog {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        #finalResponse {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 100px;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .tool-start {
+            color: #50fa7b;
+            font-weight: 600;
+        }
+
+        .tool-complete {
+            color: #50fa7b;
+            background: #1e1e1e;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #50fa7b;
+            border-radius: 4px;
+        }
+
+        .tool-output {
+            color: #f8f8f2;
+            background: #1a1a1a;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .tool-error {
+            color: #ff5555;
+            font-weight: 600;
+        }
+
+        .info {
+            color: #f1fa8c;
+        }
+
+        .timestamp {
+            color: #6272a4;
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .status.idle {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .status.processing {
+            background: #fff3cd;
+            color: #856404;
+            animation: pulse 1.5s infinite;
+        }
+
+        .status.complete {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 2px solid #e0e0e0;
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ SIEM Agent API Developer Playground</h1>
+            <p>Interactive testing environment with real-time tool call monitoring</p>
+        </header>
+
+        <div class="sidebar">
+            <h2>📚 API Documentation</h2>
+
+            <div style="background: #e7f3ff; border: 1px solid #b3d9ff; border-radius: 6px; padding: 12px; margin-bottom: 20px;">
+                <h4 style="color: #0066cc; margin-bottom: 8px;">🔗 Base URL</h4>
+                <div style="font-family: 'Consolas', monospace; background: white; padding: 8px; border-radius: 4px; font-size: 13px;">
+                    http://localhost:8080
+                </div>
+            </div>
+
+            <div style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 6px; padding: 12px; margin-bottom: 20px;">
+                <h4 style="color: #856404; margin-bottom: 8px;">💡 Quick cURL Examples</h4>
+                <div style="font-family: 'Consolas', monospace; font-size: 11px; line-height: 1.4; color: #495057;">
+                    <div style="margin-bottom: 8px;"><strong>Health Check:</strong></div>
+                    <div style="background: #f8f9fa; padding: 6px; margin-bottom: 6px; border-radius: 3px;">curl http://localhost:8080/health</div>
+
+                    <div style="margin-bottom: 8px;"><strong>List Tools:</strong></div>
+                    <div style="background: #f8f9fa; padding: 6px; margin-bottom: 6px; border-radius: 3px;">curl http://localhost:8080/tools</div>
+
+                    <div style="margin-bottom: 8px;"><strong>Simple Query:</strong></div>
+                    <div style="background: #f8f9fa; padding: 6px; margin-bottom: 6px; border-radius: 3px;">curl -X POST http://localhost:8080/query -H "Content-Type: application/json" -d '{"query": "distinct dest port"}'</div>
+
+                    <div style="margin-bottom: 8px;"><strong>Streaming Query:</strong></div>
+                    <div style="background: #f8f9fa; padding: 6px; margin-bottom: 6px; border-radius: 3px;">curl -X POST http://localhost:8080/query/stream -H "Content-Type: application/json" -H "Accept: text/event-stream" -d '{"query": "distinct dest port"}'</div>
+                </div>
+            </div>
+
+            <div class="api-section">
+                <h3>
+                    <span class="api-method get">GET</span>
+                    Health Check
+                </h3>
+                <div class="api-endpoint">http://localhost:8080/health</div>
+                <div class="api-description">
+                    Check if the API server is running and healthy. Returns server status and initialization state.
+                </div>
+                <div class="api-headers">
+                    <h4>Required Headers</h4>
+                    <div class="header-item">
+                        <div class="header-name">None required</div>
+                        <div class="header-desc">This endpoint doesn't require any special headers</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="api-section">
+                <h3>
+                    <span class="api-method get">GET</span>
+                    List Tools
+                </h3>
+                <div class="api-endpoint">http://localhost:8080/tools</div>
+                <div class="api-description">
+                    Retrieve a list of all available tools that the agent can use, including their names and descriptions.
+                </div>
+                <div class="api-headers">
+                    <h4>Required Headers</h4>
+                    <div class="header-item">
+                        <div class="header-name">None required</div>
+                        <div class="header-desc">This endpoint doesn't require any special headers</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="api-section">
+                <h3>
+                    <span class="api-method post">POST</span>
+                    Query (Non-streaming)
+                </h3>
+                <div class="api-endpoint">http://localhost:8080/query</div>
+                <div class="api-description">
+                    Execute a query and get the final response only. Tool calls are not visible in real-time.
+                </div>
+                <div class="api-headers">
+                    <h4>Required Headers</h4>
+                    <div class="header-item">
+                        <div class="header-name">Content-Type</div>
+                        <div class="header-value">application/json</div>
+                        <div class="header-desc">Request body must be JSON format</div>
+                    </div>
+                    <div class="header-item">
+                        <div class="header-name">Accept</div>
+                        <div class="header-value">application/json</div>
+                        <div class="header-desc">Expected response format</div>
+                    </div>
+                </div>
+                <div class="api-request-body">
+                    <h4>Request Body Format</h4>
+                    <div class="request-body-example">
+{
+  "query": "your query here",
+  "max_tokens": 50000,
+  "temperature": 0
+}
+                    </div>
+                    <div class="request-body-desc">
+                        <strong>query:</strong> The natural language query to execute<br>
+                        <strong>max_tokens:</strong> Maximum response length (default: 50000)<br>
+                        <strong>temperature:</strong> Response creativity (0-1, default: 0)
+                    </div>
+                </div>
+                <div class="example-section">
+                    <h4>📝 Examples</h4>
+                    <div class="example-query" onclick="setQuery('distinct dest port')">
+                        distinct dest port
+                    </div>
+                    <div class="example-desc">Get unique destination ports from the dataset</div>
+
+                    <div class="example-query" onclick="setQuery('show top 10 source IPs by count')">
+                        show top 10 source IPs by count
+                    </div>
+                    <div class="example-desc">Display top 10 most active source IP addresses</div>
+
+                    <div class="example-query" onclick="setQuery('find events where dest port is 443')">
+                        find events where dest port is 443
+                    </div>
+                    <div class="example-desc">Filter events for HTTPS traffic</div>
+                </div>
+            </div>
+
+            <div class="api-section">
+                <h3>
+                    <span class="api-method post">POST</span>
+                    Query (Streaming)
+                </h3>
+                <div class="api-endpoint">http://localhost:8080/query/stream</div>
+                <div class="api-description">
+                    Execute a query with real-time streaming. See tool calls as they happen, including full tool arguments and outputs.
+                </div>
+                <div class="api-headers">
+                    <h4>Required Headers</h4>
+                    <div class="header-item">
+                        <div class="header-name">Content-Type</div>
+                        <div class="header-value">application/json</div>
+                        <div class="header-desc">Request body must be JSON format</div>
+                    </div>
+                    <div class="header-item">
+                        <div class="header-name">Accept</div>
+                        <div class="header-value">text/event-stream</div>
+                        <div class="header-desc">Required for Server-Sent Events streaming</div>
+                    </div>
+                    <div class="header-item">
+                        <div class="header-name">Cache-Control</div>
+                        <div class="header-value">no-cache</div>
+                        <div class="header-desc">Disable caching for real-time updates</div>
+                    </div>
+                </div>
+                <div class="example-section">
+                    <h4>🌊 Streaming Examples</h4>
+                    <div class="example-query" onclick="setQuery('analyze traffic patterns for the last hour')">
+                        analyze traffic patterns for the last hour
+                    </div>
+                    <div class="example-desc">Complex analysis with multiple tool calls</div>
+
+                    <div class="example-query" onclick="setQuery('distinct dest port and then show 5 distinct source port')">
+                        distinct dest port and then show 5 distinct source port
+                    </div>
+                    <div class="example-desc">Multi-step query with sequential operations</div>
+
+                    <div class="example-query" onclick="setQuery('correlation analysis between source and destination IPs')">
+                        correlation analysis between source and destination IPs
+                    </div>
+                    <div class="example-desc">Statistical correlation analysis</div>
+                </div>
+            </div>
+
+            <div class="api-section">
+                <h3>
+                    <span class="api-method post">POST</span>
+                    Advanced Querying
+                </h3>
+                <div class="api-description">
+                    The agent supports various query types including aggregations, correlations, time-series analysis, and more.
+                </div>
+                <div class="api-headers">
+                    <h4>Required Headers</h4>
+                    <div class="header-item">
+                        <div class="header-name">Content-Type</div>
+                        <div class="header-value">application/json</div>
+                        <div class="header-desc">Request body must be JSON format</div>
+                    </div>
+                    <div class="header-item">
+                        <div class="header-name">Accept</div>
+                        <div class="header-value">application/json</div>
+                        <div class="header-desc">Expected response format</div>
+                    </div>
+                </div>
+                <div class="example-section">
+                    <h4>🔍 Advanced Examples</h4>
+                    <div class="example-query" onclick="setQuery('time series analysis of port 80 traffic')">
+                        time series analysis of port 80 traffic
+                    </div>
+                    <div class="example-desc">Temporal pattern analysis</div>
+
+                    <div class="example-query" onclick="setQuery('detect anomalies in network traffic')">
+                        detect anomalies in network traffic
+                    </div>
+                    <div class="example-desc">Anomaly detection algorithms</div>
+
+                    <div class="example-query" onclick="setQuery('top talkers by bytes transferred')">
+                        top talkers by bytes transferred
+                    </div>
+                    <div class="example-desc">Bandwidth usage analysis</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="query-section">
+                <h2>
+                    Query Agent
+                    <span id="status" class="status idle">Idle</span>
+                </h2>
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="queryInput"
+                        placeholder="Enter your query or click an example from the sidebar"
+                        value="distinct dest port"
+                    />
+                    <button id="streamBtn" onclick="runStreamingQuery()">
+                        🌊 Stream Query
+                    </button>
+                    <button id="normalBtn" onclick="runNormalQuery()">
+                        📝 Normal Query
+                    </button>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <h2>🔧 Tool Calls (Real-time)</h2>
+                <div id="toolCallsLog">Waiting for query... Click an example from the sidebar to get started!</div>
+
+                <h2>✨ Final Response</h2>
+                <div id="finalResponse">No response yet</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080';
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function setQuery(query) {
+            document.getElementById('queryInput').value = query;
+            // Optionally auto-focus the input
+            document.getElementById('queryInput').focus();
+        }
+        
+        function setStatus(status, text) {
+            const statusEl = document.getElementById('status');
+            statusEl.className = `status ${status}`;
+            statusEl.textContent = text;
+        }
+        
+        function appendLog(message, className = '') {
+            const logEl = document.getElementById('toolCallsLog');
+            const timestamp = new Date().toLocaleTimeString();
+            const line = `<div class="${className}"><span class="timestamp">[${timestamp}]</span> ${message}</div>`;
+            logEl.innerHTML += line;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+        
+        function clearLogs() {
+            document.getElementById('toolCallsLog').innerHTML = '';
+            document.getElementById('finalResponse').textContent = 'Processing...';
+        }
+        
+        function disableButtons(disabled) {
+            document.getElementById('streamBtn').disabled = disabled;
+            document.getElementById('normalBtn').disabled = disabled;
+            document.getElementById('queryInput').disabled = disabled;
+        }
+        
+        async function runStreamingQuery() {
+            const query = document.getElementById('queryInput').value.trim();
+            if (!query) {
+                alert('Please enter a query');
+                return;
+            }
+            
+            clearLogs();
+            setStatus('processing', 'Processing...');
+            disableButtons(true);
+            
+            try {
+                const response = await fetch(`${API_BASE}/query/stream`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: query,
+                        max_tokens: 50000,
+                        temperature: 0
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                
+                let finalResponse = null;
+                
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    
+                    const chunk = decoder.decode(value);
+                    const lines = chunk.split('\n');
+                    
+                    for (const line of lines) {
+                        if (line.startsWith('data: ')) {
+                            const data = JSON.parse(line.slice(6));
+                            
+                            switch (data.type) {
+                                case 'start':
+                                    appendLog(`▶️ Started processing: "${data.query}"`, 'info');
+                                    break;
+                                    
+                                case 'tool_start':
+                                    appendLog(`🔧 [TOOL START] ${data.tool_name}`, 'tool-start');
+                                    appendLog(`   Arguments: ${data.arguments}`);
+                                    break;
+                                    
+                                case 'tool_complete':
+                                    // Display complete tool call with full output
+                                    const logEl = document.getElementById('toolCallsLog');
+                                    const timestamp = new Date().toLocaleTimeString();
+                                    
+                                    const toolBlock = `
+                                        <div class="tool-complete">
+                                            <div class="timestamp">[${timestamp}]</div>
+                                            <div style="color: #50fa7b; font-weight: bold; margin: 5px 0;">
+                                                ✅ TOOL COMPLETED: ${data.tool_name}
+                                            </div>
+                                            <div style="color: #8be9fd; margin: 5px 0;">
+                                                <strong>Arguments:</strong>
+                                            </div>
+                                            <div class="tool-output">${escapeHtml(data.arguments)}</div>
+                                            <div style="color: #8be9fd; margin: 10px 0 5px 0;">
+                                                <strong>Output:</strong>
+                                            </div>
+                                            <div class="tool-output">${escapeHtml(data.output)}</div>
+                                        </div>
+                                    `;
+                                    logEl.innerHTML += toolBlock;
+                                    logEl.scrollTop = logEl.scrollHeight;
+                                    break;
+                                    
+                                case 'tool_error':
+                                    appendLog(`❌ [TOOL ERROR] ${data.tool_name}`, 'tool-error');
+                                    appendLog(`   Error: ${data.error}`, 'tool-error');
+                                    break;
+                                    
+                                case 'response':
+                                    finalResponse = data.content;
+                                    document.getElementById('finalResponse').textContent = finalResponse;
+                                    appendLog(`✨ Response received`, 'info');
+                                    break;
+                                    
+                                case 'error':
+                                    appendLog(`❌ Error: ${data.error}`, 'tool-error');
+                                    setStatus('error', 'Error');
+                                    break;
+                            }
+                        }
+                    }
+                }
+                
+                setStatus('complete', 'Complete');
+                
+            } catch (error) {
+                appendLog(`❌ Error: ${error.message}`, 'tool-error');
+                setStatus('error', 'Error');
+            } finally {
+                disableButtons(false);
+            }
+        }
+        
+        async function runNormalQuery() {
+            const query = document.getElementById('queryInput').value.trim();
+            if (!query) {
+                alert('Please enter a query');
+                return;
+            }
+            
+            clearLogs();
+            setStatus('processing', 'Processing...');
+            disableButtons(true);
+            
+            appendLog('📝 Running non-streaming query...', 'info');
+            appendLog('⚠️ Tool calls will not be visible in real-time', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE}/query`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: query,
+                        max_tokens: 50000,
+                        temperature: 0
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                document.getElementById('finalResponse').textContent = result.response;
+                appendLog('✨ Response received', 'info');
+                setStatus('complete', 'Complete');
+                
+            } catch (error) {
+                appendLog(`❌ Error: ${error.message}`, 'tool-error');
+                setStatus('error', 'Error');
+            } finally {
+                disableButtons(false);
+            }
+        }
+        
+        // Handle Enter key in input
+        document.getElementById('queryInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                runStreamingQuery();
+            }
+        });
+    </script>
+</body>
+</html>
+

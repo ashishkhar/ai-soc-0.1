@@ -1,0 +1,23 @@
+[project]
+name = "mcp-siem-agent"
+version = "0.1.0"
+description = "SIEM Agent API with MCP server support"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain-openai",
+    "langchain-mcp-adapters",
+    "mcp",
+    "langgraph",
+    "pandas",
+    "langchain",
+    "streamlit",
+    "gradio",
+    "python-dotenv",
+    "scikit-learn",
+    "numpy",
+    "httpx",
+    "uvicorn",
+    "aiohttp>=3.13.3",
+    "reportlab>=4.4.10",
+]
